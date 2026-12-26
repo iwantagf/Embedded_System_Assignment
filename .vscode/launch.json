@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Pong STM32F429I (OpenOCD / Cortex-Debug)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/stm32f429i_pong.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "runToEntryPoint": "main",
+      "servertype": "openocd",
+      "device": "STM32F429ZI",
+      "configFiles": [
+        "board/stm32f429disc1.cfg"
+      ],
+      "gdbPath": "arm-none-eabi-gdb",
+      "preLaunchTask": "CMake: Build (Debug)",
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "Attach Pong STM32F429I (OpenOCD / Cortex-Debug)",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/stm32f429i_pong.elf",
+      "request": "attach",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+      "device": "STM32F429ZI",
+      "configFiles": [
+        "board/stm32f429disc1.cfg"
+      ],
+      "gdbPath": "arm-none-eabi-gdb"
+    }
+  ]
+}

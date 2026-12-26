@@ -1,0 +1,14 @@
+# Build outputs
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.lst
+*.o
+*.d
+
+# Editor / OS files
+.cache/
+.DS_Store
+*~
