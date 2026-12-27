@@ -5,7 +5,7 @@
 | STT | Họ và tên | MSSV |
 | :---: | :--- | :---: |
 | 1 | **Đào Huy Hoàng** | `202400045` |
-| 2 | **Nguyễn Ngọc Trung** | `20230014` |
+| 2 | **Nguyễn Ngọc Trung** | `20230074` |
 | 3 | **Tạ Đình Tâm** | `202400071` |
 | 4 | **Nguyễn Danh Thái** | `202400072` |
 
@@ -31,7 +31,7 @@
 
 ### 2.4. Logic Game Pong, AI & Motor rung
 - Đấu nối phần cứng 2 module motor rung vào `PE2` và `PE3`.
-- Xây dựng module `Core/Inc/motor.h`, `Core/Src/motor.c`: khởi tạo kéo `PE2`, `PE3` xuống mức `0` ngay khi khởi động để tránh rung ngoài ý muốn; điều khiển rung **không chặn (non-blocking)** bằng `HAL_GetTick()` (80 ms khi bóng chạm vợt tương ứng, 300 ms cả hai motor khi ghi điểm).
+- Xây dựng module `Core/Inc/motor.h`, `Core/Src/motor.c`: khởi tạo kéo `PE2`, `PE3` xuống mức `0` ngay khi khởi động để tránh rung ngoài ý muốn; điều khiển rung **không chặn (non-blocking)** bằng `HAL_GetTick()` (80 ms khi bóng chạm vợt tương ứng, 300 ms cho motor bên đối thủ khi ghi điểm).
 - Xây dựng máy trạng thái game (`STATE_MENU`, `STATE_PLAYING`, `STATE_SCORED`, `STATE_GAME_OVER`), vật lý di chuyển bóng, tính góc phản xạ theo vị trí chạm vợt, tăng tốc bóng mỗi lượt đánh (+5%, tối đa 6 px/tick), luật thắng 5 điểm và thuật toán vợt máy (`AI_MAX_SPEED = 2.2 px/tick`) trong `Core/Inc/pong.h`, `Core/Src/pong.c`.
 
 ---
@@ -106,7 +106,7 @@ Embedded_System_Assignment/
 stateDiagram-v2
     [*] --> STATE_MENU
     STATE_MENU --> STATE_PLAYING : Cham nut "2 NGUOI" hoac "DAU MAY"
-    STATE_PLAYING --> STATE_SCORED : Bong lot canh tren / duoi (+1 diem, rung 2 motor 300 ms)
+    STATE_PLAYING --> STATE_SCORED : Bong lot canh tren / duoi (+1 diem, rung motor ben doi thu 300 ms)
     STATE_SCORED --> STATE_PLAYING : Sau 1 giay (chua du 5 diem)
     STATE_SCORED --> STATE_GAME_OVER : Sau 1 giay (co ben du 5 diem)
     STATE_GAME_OVER --> STATE_MENU : Cham man hinh
@@ -158,7 +158,7 @@ st-flash --reset write build/release/stm32f429i_pong.bin 0x08000000
 
 ### 6.4. Kết quả biên dịch & Tài nguyên sử dụng
 Kết quả build thực tế bản **Release** (`arm-none-eabi-gcc 16.2.0`, `-O2`):
-- **FLASH**: `41,708 B` / `2 MB` (**1.99%**)
+- **FLASH**: `41,692 B` / `2 MB` (**1.99%**)
 - **RAM**: `7,728 B` / `192 KB` (**3.93%**, đã bao gồm 2 KB heap + 4 KB stack)
 - **Cảnh báo biên dịch**: `0` lỗi, `0` cảnh báo.
 

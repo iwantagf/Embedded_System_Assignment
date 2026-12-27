@@ -184,22 +184,20 @@ void Game_Update(void) {
 
             /* Check scoring (ball passed top or bottom edge) */
             if ((g_by + (float)BALL_SIZE) < 0.0f) {
-                /* Ball exited top -> Player 1 scores */
+                /* Ball exited top -> Player 1 scores, buzz opponent (P2 / AI) motor */
                 g_score_p1++;
                 g_last_scorer = 1U;
                 g_state_ts    = HAL_GetTick();
                 g_state       = STATE_SCORED;
-                Motor_Buzz(0, 300U);
                 Motor_Buzz(1, 300U);
                 reset_ball(0);
             } else if (g_by > (float)SCREEN_H) {
-                /* Ball exited bottom -> Player 2 / AI scores */
+                /* Ball exited bottom -> Player 2 / AI scores, buzz opponent (P1) motor */
                 g_score_p2++;
                 g_last_scorer = 2U;
                 g_state_ts    = HAL_GetTick();
                 g_state       = STATE_SCORED;
                 Motor_Buzz(0, 300U);
-                Motor_Buzz(1, 300U);
                 reset_ball(1);
             }
             break;
